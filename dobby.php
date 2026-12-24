@@ -67,7 +67,7 @@ function bootstrap() {
 
 			$is_buffering = ob_start();
 		},
-		(int) ( PHP_INT_MAX + 1 )
+		~PHP_INT_MAX // This is PHP_INT_MIN, which is not available before PHP 7.0.
 	);
 
 	add_action(
