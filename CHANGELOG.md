@@ -16,7 +16,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Fixed
 
-- 
+- Fix blank Gravity Forms admin pages, see [issue #14](https://github.com/tfrommen/Dobby/issues/14).
 
 ### Removed
 

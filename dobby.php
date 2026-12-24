@@ -54,18 +54,32 @@ function bootstrap() {
 		$action = 'admin_notices';
 	}
 
+	$is_buffering = false;
+
 	add_action(
 		$action,
-		function () {
+		function () use ( $action, &$is_buffering ) {
 
-			ob_start();
+			// Some plugins (e.g., Gravity Forms) call all notice callbacks manually, before the actual hook fires.
+			if ( current_filter() !== $action ) {
+				return;
+			}
+
+			$is_buffering = ob_start();
 		},
 		(int) ( PHP_INT_MAX + 1 )
 	);
 
 	add_action(
 		'all_admin_notices',
-		function () {
+		function () use ( &$is_buffering ) {
+
+			// Never touch an output buffer that Dobby did not start.
+			if ( ! $is_buffering ) {
+				return;
+			}
+
+			$is_buffering = false;
 
 			$contents = trim( ob_get_clean() );
 			if ( '' === $contents ) {
