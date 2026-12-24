@@ -2,7 +2,7 @@
 Contributors: tfrommen
 Tags: admin, notices
 Requires at least: 3.1.0
-Tested up to: 5.7
+Tested up to: 7.2
 Stable tag: 1.4.0
 Requires PHP: 5.4
 
