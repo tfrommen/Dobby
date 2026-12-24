@@ -12,11 +12,12 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 
 ### Changed
 
-- 
+- Bump "Tested up to" header.
 
 ### Fixed
 
-- 
+- Fix blank Gravity Forms admin pages, see [issue #14](https://github.com/tfrommen/Dobby/issues/14).
+- Fix PHP 8.5 warning caused by the output buffering priority.
 
 ### Removed
 
